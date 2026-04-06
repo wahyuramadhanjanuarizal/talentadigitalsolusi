@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Talenta Digital Solusi</title>
+  <meta name="description" content="Get in touch with Talenta Digital Solusi for your digital business needs.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Page Header */
+    .page-header {
+      padding: 150px 0 80px;
+      text-align: center;
+      position: relative;
+    }
+    
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), var(--color-bg-dark));
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .page-title {
+      font-size: 3.5rem;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 1rem;
+    }
+
+    /* Contact Grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 4rem;
+      margin-top: 2rem;
+    }
+
+    /* Contact Info */
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .info-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 15px;
+      padding: 2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      transition: all var(--transition-fast);
+    }
+
+    .info-card:hover {
+      transform: translateX(10px);
+      border-color: rgba(255,255,255,0.2);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .info-icon {
+      font-size: 2rem;
+      color: var(--color-accent);
+      background: rgba(251, 191, 36, 0.1);
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .info-content h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .info-content p {
+      margin-bottom: 0;
+      font-size: 0.95rem;
+    }
+
+    /* Contact Form */
+    .contact-form-container {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: var(--glass-shadow);
+      position: relative;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--color-text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 1rem;
+      color: var(--color-text-main);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: all var(--transition-fast);
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 10px rgba(37, 99, 235, 0.3);
+      background: rgba(255, 255, 255, 1);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    /* Map Section */
+    .map-container {
+      width: 100%;
+      height: 400px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 5rem;
+      border: 1px solid var(--glass-border);
+      position: relative;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(100%) invert(90%) contrast(80%);
+      transition: filter 0.5s ease;
+    }
+
+    .map-container:hover iframe {
+      filter: none;
+    }
+
+    @media (max-width: 992px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Background -->
+    <canvas id="cosmicCanvas"></canvas>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <img src="../images/logo-new.png" alt="Talenta Digital Solusi Logo" style="height: 65px; width: auto;">
+      </a>
+      
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+
+      <button class="mobile-menu-btn" id="menuBtn">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container fade-up visible">
+      <h1 class="page-title text-gradient">Get In Touch</h1>
+      <p style="margin: 0 auto; max-width: 600px; font-size: 1.2rem; position: relative; z-index: 1;">
+        Ready to scale your digital operations? We're here to help you achieve your goals.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section pt-0">
+    <div class="container">
+      <div class="contact-grid">
+        
+        <!-- Contact Info -->
+        <div class="contact-info fade-up">
+          <h2 style="font-size: 2rem; margin-bottom: 1rem;">Let's Talk</h2>
+          <p style="margin-bottom: 2rem;">Reach out to our team of experts for consultations, partnership inquiries, or support. We respond within 24 hours.</p>
+          
+          <div class="info-card">
+            <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="info-content">
+              <h3>Headquarters</h3>
+              <p>Sudirman Central Business District (SCBD)<br>Jakarta Selatan, Indonesia 12190</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon" style="color: var(--color-primary); background: rgba(37, 99, 235, 0.1);"><i class="fa-solid fa-envelope"></i></div>
+            <div class="info-content">
+              <h3>Email Us</h3>
+              <p>hello@talentadigitalsolusi.com<br>careers@talentadigitalsolusi.com</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon" style="color: var(--color-secondary); background: rgba(245, 158, 11, 0.1);"><i class="fa-solid fa-phone"></i></div>
+            <div class="info-content">
+              <h3>Call Us</h3>
+              <p>+62 21 1234 5678<br>Mon-Fri, 9:00 AM - 6:00 PM</p>
+            </div>
+          </div>
+          
+          <div class="social-links" style="margin-top: 1rem;">
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-container fade-up" style="transition-delay: 0.2s;">
+          <h3 style="font-size: 1.8rem; margin-bottom: 2rem;">Send us a message</h3>
+          
+          <form onsubmit="event.preventDefault(); alert('Message sent successfully! We will get back to you soon.');">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="firstName">First Name</label>
+                <input type="text" id="firstName" class="form-control" placeholder="John" required>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="lastName">Last Name</label>
+                <input type="text" id="lastName" class="form-control" placeholder="Doe" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address</label>
+              <input type="email" id="email" class="form-control" placeholder="john@company.com" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="subject">Subject / Service of Interest</label>
+              <select id="subject" class="form-control" required style="appearance: none;">
+                <option value="" disabled selected>Select an option...</option>
+                <option value="outsourcing">Digital Talent Outsourcing</option>
+                <option value="activation">Brand Activation</option>
+                <option value="merchant">Merchant Acquisition</option>
+                <option value="webdev">Web Development</option>
+                <option value="other">Other Inquiry</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">Your Message</label>
+              <textarea id="message" class="form-control" placeholder="Tell us about your project or inquiry..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">Send Message <i class="fa-solid fa-paper-plane" style="margin-left: 8px;"></i></button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Map -->
+      <div class="map-container fade-up">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15865.05929450338!2d106.80496150000001!3d-6.22877145!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f143761eb17d%3A0x6a0ed712afb515c0!2sSudirman%20Central%20Business%20District!5e0!3m2!1sen!2sid!4v1714131599557!5m2!1sen!2sid" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../index.html" class="logo" style="margin-bottom: 1rem;">
+            <img src="../images/logo-new.png" alt="Talenta Digital Solusi Logo" style="height: 65px; width: auto;">
+          </a>
+          <p>Empowering digital growth through talent and technology since our inception. Your digital success partner.</p>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="about.html">About Us</a>
+            <a href="services.html">Services</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="careers.html">Careers</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <div class="footer-links">
+            <a href="services.html">Talent Outsourcing</a>
+            <a href="services.html">Brand Activation</a>
+            <a href="services.html">Merchant Acquisition</a>
+            <a href="services.html">Digital Marketing</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <p><i class="fa-solid fa-envelope"></i> hello@talentadigitalsolusi.com</p>
+          <p><i class="fa-solid fa-phone"></i> +62 21 1234 5678</p>
+          <div class="social-links">
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Talenta Digital Solusi. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Header Scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile Menu
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Intersection Observer
+    const fadeElements = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeElements.forEach(el => observer.observe(el));
+      // Cosmic Parallax Starfield
+      const cvs = document.getElementById("cosmicCanvas");
+      if(cvs) {
+        const cx = cvs.getContext("2d");
+        let stars = [];
+        let numStars = 200;
+        let w, h;
+        let mouseX = 0; let mouseY = 0;
+        let targetX = 0; let targetY = 0;
+
+        function initStars() {
+          w = cvs.width = window.innerWidth;
+          h = cvs.height = window.innerHeight;
+          stars = [];
+          for (let i = 0; i < numStars; i++) {
+            stars.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              z: Math.random() * 2 + 0.1,
+              radius: Math.random() * 2.0 + 0.5,
+              color: Math.random() > 0.5 ? "#2563eb" : "#f59e0b"
+            });
+          }
+        }
+        initStars();
+        window.addEventListener("resize", initStars);
+        
+        document.addEventListener("mousemove", (e) => {
+          mouseX = (e.clientX - w/2) * 0.05;
+          mouseY = (e.clientY - h/2) * 0.05;
+        });
+
+        function animateStars() {
+          cx.clearRect(0, 0, w, h);
+          targetX += (mouseX - targetX) * 0.1;
+          targetY += (mouseY - targetY) * 0.1;
+
+          for (let s of stars) {
+            let px = s.x - targetX * s.z;
+            let py = s.y - targetY * s.z;
+            
+            if(px < 0) s.x += w;
+            if(px > w) s.x -= w;
+            if(py < 0) s.y += h;
+            if(py > h) s.y -= h;
+
+            cx.beginPath();
+            cx.fillStyle = s.color;
+            cx.arc(px, py, s.radius, 0, Math.PI * 2);
+            cx.globalAlpha = s.z / 2;
+            cx.fill();
+          }
+          requestAnimationFrame(animateStars);
+        }
+        animateStars();
+      }
+    </script>
+</body>
+</html>

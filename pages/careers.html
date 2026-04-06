@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers | Talenta Digital Solusi</title>
+  <meta name="description" content="Join Talenta Digital Solusi. Discover our company culture and explore open positions.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Page Header */
+    .page-header {
+      padding: 150px 0 80px;
+      text-align: center;
+      position: relative;
+    }
+    
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), var(--color-bg-dark));
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .page-title {
+      font-size: 3.5rem;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 1rem;
+    }
+
+    /* Culture Section */
+    .culture-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .culture-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--glass-shadow);
+      transition: all var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .culture-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .culture-icon {
+      font-size: 2.5rem;
+      color: var(--color-accent);
+      margin-bottom: 1.5rem;
+      background: rgba(251, 191, 36, 0.1);
+      padding: 1rem;
+      border-radius: 15px;
+    }
+
+    /* Job Listings Layout */
+    .job-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .job-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 15px;
+      padding: 2rem;
+      transition: all var(--transition-normal);
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .job-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 4px;
+      background: var(--gradient-main);
+      transform: scaleY(0);
+      transition: transform var(--transition-fast);
+      transform-origin: bottom;
+    }
+
+    .job-card:hover {
+      transform: translateX(10px) translateZ(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    .job-card:hover::before {
+      transform: scaleY(1);
+    }
+
+    .job-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: white;
+    }
+
+    .job-meta {
+      display: flex;
+      gap: 1.5rem;
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+    }
+
+    .job-meta span i {
+      color: var(--color-accent);
+      margin-right: 5px;
+    }
+
+    .job-action .btn {
+      padding: 0.6rem 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .job-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+      }
+      .job-action {
+        width: 100%;
+      }
+      .job-action .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Background -->
+    <canvas id="cosmicCanvas"></canvas>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <img src="../images/logo-new.png" alt="Talenta Digital Solusi Logo" style="height: 65px; width: auto;">
+      </a>
+      
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="careers.html" class="active">Careers</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <button class="mobile-menu-btn" id="menuBtn">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container fade-up visible">
+      <h1 class="page-title text-gradient">Join Our Team</h1>
+      <p style="margin: 0 auto; max-width: 600px; font-size: 1.2rem; position: relative; z-index: 1;">
+        Build the future of digital business with us. We are always looking for passionate, innovative minds.
+      </p>
+    </div>
+  </section>
+
+  <!-- Culture Section -->
+  <section class="section pt-0">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 2rem;" class="fade-up">
+        <h2 class="text-gradient">Life at Talenta</h2>
+        <p style="margin: 0 auto; max-width: 600px;">We foster an environment where creativity meets technology, and where every team member is empowered to grow.</p>
+      </div>
+
+      <div class="culture-grid">
+        <div class="culture-card fade-up">
+          <i class="fa-solid fa-graduation-cap culture-icon"></i>
+          <h3>Continuous Learning</h3>
+          <p>We provide resources, subscriptions, and dedicated time for our team to master new technologies and upskill.</p>
+        </div>
+        <div class="culture-card fade-up" style="transition-delay: 0.1s;">
+          <i class="fa-solid fa-house-laptop culture-icon" style="color: var(--color-secondary); background: rgba(245, 158, 11, 0.1);"></i>
+          <h3>Flexible Working</h3>
+          <p>Remote, hybrid, or in-office. We focus on results and allow you to work where you feel most productive and inspired.</p>
+        </div>
+        <div class="culture-card fade-up" style="transition-delay: 0.2s;">
+          <i class="fa-solid fa-heart-pulse culture-icon" style="color: #ef4444; background: rgba(239, 68, 68, 0.1);"></i>
+          <h3>Health & Wellness</h3>
+          <p>Comprehensive health insurance, mental health days, and wellness allowances to keep our team thriving.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open Positions -->
+  <section class="section" style="background: rgba(255, 255, 255, 0.3); border-top: 1px solid var(--glass-border);">
+    <div class="container">
+      <div style="text-align: center;" class="fade-up">
+        <h2 class="text-gradient">Current Openings</h2>
+        <p style="margin: 0 auto; max-width: 600px;">Find your next challenge. Apply to join our rapidly growing team.</p>
+      </div>
+
+      <div class="job-list">
+        
+        <!-- Job 1 -->
+        <div class="job-card fade-up">
+          <div class="job-info">
+            <h3>Senior Frontend Engineer</h3>
+            <div class="job-meta">
+              <span><i class="fa-solid fa-location-dot"></i> Remote / Jakarta</span>
+              <span><i class="fa-solid fa-clock"></i> Full-time</span>
+              <span><i class="fa-solid fa-code"></i> Engineering</span>
+            </div>
+            <p style="margin-top: 1rem; margin-bottom: 0;">Looking for an expert in React, Next.js, and modern CSS frameworks to lead web projects.</p>
+          </div>
+          <div class="job-action">
+            <a href="contact.html" class="btn btn-outline">Apply Now</a>
+          </div>
+        </div>
+
+        <!-- Job 2 -->
+        <div class="job-card fade-up" style="transition-delay: 0.1s;">
+          <div class="job-info">
+            <h3>Brand Activation Manager</h3>
+            <div class="job-meta">
+              <span><i class="fa-solid fa-location-dot"></i> Jakarta, Indonesia</span>
+              <span><i class="fa-solid fa-clock"></i> Full-time</span>
+              <span><i class="fa-solid fa-bullhorn"></i> Marketing</span>
+            </div>
+            <p style="margin-top: 1rem; margin-bottom: 0;">Lead field campaigns and experiential marketing strategies for top-tier corporate clients.</p>
+          </div>
+          <div class="job-action">
+            <a href="contact.html" class="btn btn-outline">Apply Now</a>
+          </div>
+        </div>
+
+        <!-- Job 3 -->
+        <div class="job-card fade-up" style="transition-delay: 0.2s;">
+          <div class="job-info">
+            <h3>Merchant Acquisition Specialist</h3>
+            <div class="job-meta">
+              <span><i class="fa-solid fa-location-dot"></i> Bandung / Surabaya</span>
+              <span><i class="fa-solid fa-clock"></i> Contract</span>
+              <span><i class="fa-solid fa-store"></i> Sales</span>
+            </div>
+            <p style="margin-top: 1rem; margin-bottom: 0;">Drive the rapid onboarding of SME merchants into our clients' digital ecosystems.</p>
+          </div>
+          <div class="job-action">
+            <a href="contact.html" class="btn btn-outline">Apply Now</a>
+          </div>
+        </div>
+
+        <!-- Job 4 -->
+        <div class="job-card fade-up" style="transition-delay: 0.3s;">
+          <div class="job-info">
+            <h3>UI/UX Designer</h3>
+            <div class="job-meta">
+              <span><i class="fa-solid fa-location-dot"></i> Remote</span>
+              <span><i class="fa-solid fa-clock"></i> Full-time</span>
+              <span><i class="fa-solid fa-pen-nib"></i> Design</span>
+            </div>
+            <p style="margin-top: 1rem; margin-bottom: 0;">Design intuitive, accessible, and stunning user interfaces for enterprise applications.</p>
+          </div>
+          <div class="job-action">
+            <a href="contact.html" class="btn btn-outline">Apply Now</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../index.html" class="logo" style="margin-bottom: 1rem;">
+            <img src="../images/logo-new.png" alt="Talenta Digital Solusi Logo" style="height: 65px; width: auto;">
+          </a>
+          <p>Empowering digital growth through talent and technology since our inception. Your digital success partner.</p>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="about.html">About Us</a>
+            <a href="services.html">Services</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="careers.html">Careers</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <div class="footer-links">
+            <a href="services.html">Talent Outsourcing</a>
+            <a href="services.html">Brand Activation</a>
+            <a href="services.html">Merchant Acquisition</a>
+            <a href="services.html">Digital Marketing</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <p><i class="fa-solid fa-envelope"></i> hello@talentadigitalsolusi.com</p>
+          <p><i class="fa-solid fa-phone"></i> +62 21 1234 5678</p>
+          <div class="social-links">
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Talenta Digital Solusi. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Header Scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile Menu
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Intersection Observer
+    const fadeElements = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeElements.forEach(el => observer.observe(el));
+      // Cosmic Parallax Starfield
+      const cvs = document.getElementById("cosmicCanvas");
+      if(cvs) {
+        const cx = cvs.getContext("2d");
+        let stars = [];
+        let numStars = 200;
+        let w, h;
+        let mouseX = 0; let mouseY = 0;
+        let targetX = 0; let targetY = 0;
+
+        function initStars() {
+          w = cvs.width = window.innerWidth;
+          h = cvs.height = window.innerHeight;
+          stars = [];
+          for (let i = 0; i < numStars; i++) {
+            stars.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              z: Math.random() * 2 + 0.1,
+              radius: Math.random() * 2.0 + 0.5,
+              color: Math.random() > 0.5 ? "#2563eb" : "#f59e0b"
+            });
+          }
+        }
+        initStars();
+        window.addEventListener("resize", initStars);
+        
+        document.addEventListener("mousemove", (e) => {
+          mouseX = (e.clientX - w/2) * 0.05;
+          mouseY = (e.clientY - h/2) * 0.05;
+        });
+
+        function animateStars() {
+          cx.clearRect(0, 0, w, h);
+          targetX += (mouseX - targetX) * 0.1;
+          targetY += (mouseY - targetY) * 0.1;
+
+          for (let s of stars) {
+            let px = s.x - targetX * s.z;
+            let py = s.y - targetY * s.z;
+            
+            if(px < 0) s.x += w;
+            if(px > w) s.x -= w;
+            if(py < 0) s.y += h;
+            if(py > h) s.y -= h;
+
+            cx.beginPath();
+            cx.fillStyle = s.color;
+            cx.arc(px, py, s.radius, 0, Math.PI * 2);
+            cx.globalAlpha = s.z / 2;
+            cx.fill();
+          }
+          requestAnimationFrame(animateStars);
+        }
+        animateStars();
+      }
+    </script>
+</body>
+</html>
